@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/always-on.mjs"],
+            "timeout": 5,
+            "statusMessage": "Checking shut-up-and-code always-on flag..."
+          }
+        ]
+      }
+    ]
+  }
+}

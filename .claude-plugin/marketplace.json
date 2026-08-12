@@ -1,0 +1,17 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "shut-up-and-code",
+  "description": "Load-bearing comments only. Stops Claude Code narrating your code back to you in comments.",
+  "owner": {
+    "name": "Daniel",
+    "url": "https://github.com/chl03ks"
+  },
+  "plugins": [
+    {
+      "name": "shut-up-and-code",
+      "description": "Comment discipline for Claude Code: a comment ships only if deleting it costs the reader something.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "shut-up-and-code",
+  "version": "0.1.0",
+  "description": "Load-bearing comments only. Stops Claude Code narrating your code back to you in comments.",
+  "author": {
+    "name": "Daniel",
+    "url": "https://github.com/chl03ks"
+  }
+}

@@ -15,9 +15,11 @@ Before writing a comment, name what the reader loses without it. A concrete answ
 
 Say it in different words than the code. A comment assembled from the identifiers beneath it is that line spelled twice. If the only phrasing you have reuses the names already on screen, there was nothing to add.
 
+The test runs per sentence, not per comment. Keep the sentence that carries the answer; every further sentence needs its own. A four-line comment with one load-bearing line is one line long.
+
 Comments describe the code as it stands, in the voice of the file. The edit that produced them belongs in the commit message.
 
-Apply the same test to comments already in code you touch: load-bearing ones stay as they are, and one your own edit made false gets corrected or removed in that same edit.
+Apply the same test to comments already in code you touch: load-bearing ones stay as they are, and one your own edit made false gets corrected or removed in that same edit. An edit can falsify a comment it never touched — reread the comments around the edit site, not only the ones you rewrote.
 
 ## What is load-bearing
 
@@ -61,6 +63,10 @@ Most explanations land better somewhere other than a comment:
 
 Difficulty explaining a block is a fact about the code, not about your prose. Split the function, name the intermediate value, or fix the abstraction — then the comment either writes itself or turns out to be unnecessary. A block that needs a paragraph was asking to be two functions.
 
-## Before you save
+## The audit point
 
-Account for **every comment in the diff**: for each one, state what the reader loses without it. Keep the ones with a concrete answer, drop the rest. Contracts answer by default. The file is ready when every surviving comment has an answer.
+A commit — or the end of any turn that edited files — is where the audit runs, unprompted. Account for **every comment in the diff**: for each one, state what the reader loses without it, sentence by sentence. Keep the ones with a concrete answer, drop the rest. Contracts answer by default.
+
+Test names are comments the runner prints: a `describe` or `it` string claims only what its body exercises.
+
+The diff is ready when every surviving sentence has an answer.

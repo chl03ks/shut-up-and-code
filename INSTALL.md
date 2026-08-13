@@ -51,6 +51,30 @@ That gives you `/shut-up-and-code`. For always-on, add the hook yourself — clo
 
 Merge that into any existing `SessionStart` array rather than replacing it. If Node isn't available, `hooks/always-on.sh` (POSIX) and `hooks/always-on.ps1` (PowerShell) are drop-in equivalents.
 
+The plugin also ships a `PreToolUse` hook (`hooks/audit-on-commit.mjs`) that re-injects the audit-point line whenever a `git commit` is about to run — long sessions push the ruleset far back in context, and the reminder lands at the moment it matters. For manual installs, merge this alongside the block above:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["/absolute/path/to/shut-up-and-code/hooks/audit-on-commit.mjs"],
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Both hooks respect the same flag file: no flag, no output.
+
 ## Verifying
 
 With the flag set, a new session opens with:

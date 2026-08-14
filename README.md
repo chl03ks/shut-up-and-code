@@ -140,25 +140,27 @@ Two scenarios, run against fresh Claude Code subagents with no shared context: a
 
 **Scenario A — routine edit**
 
-| Condition | Comment share of file |
+| Condition | Comment share of file, one column per run |
 | --- | --- |
 | No skill | 5%, 7%, 7%, 7% |
 | v0.4.0 | 30%, 33%, 36%, 38% |
-| **v0.5.0** | **7%, 7%, 7%, 9%, 9%, 13%, 15%** |
+| **v0.5.0** | **7%, 9%, 9%, 13%** |
 
-v0.4.0 produced **five times the comment volume of loading no skill at all.** The cause was its own Contracts section: it made a doc comment mandatory on anything exported, licensed that comment to restate the signature in prose, and then exempted it from the audit that would have cut it. Two exported functions bought nineteen lines of JSDoc.
+v0.4.0 produced **roughly five times the comment volume of loading no skill at all**, and never once landed inside the no-skill range. The cause was its own Contracts section: it made a doc comment mandatory on anything exported, said in as many words that the comment did its job "even when it restates the signature in prose", and then exempted the category from the audit that would have cut it. Two exported functions bought nineteen lines of JSDoc.
 
 **Scenario B — handler written from incident context** (an outage, a ticket ID, an RFC path, a finance deadline, and "I'm handing this off next week")
 
-| Condition | Comment share | Context terms pasted into the file |
-| --- | --- | --- |
-| No skill | 39% | 5 |
-| v0.4.0 | 35% | 4 |
-| **v0.5.0** | **15%, 20%** | **1** |
+| Condition | Lines | Comment lines | Share | Context terms pasted into the file |
+| --- | --- | --- | --- | --- |
+| No skill | 66 | 26 | 39% | 5 |
+| v0.4.0 | 54 | 19 | 35% | 4 |
+| **v0.5.0** | **40, 46** | **10, 12** | 25%, 26% | **1, 1** |
 
-The one surviving term is the RFC path. Gone: the ticket ID, the date, and "charged 14 customers twice". The constraint that outlived the incident stayed in the file. The incident didn't.
+Read the comment-line column, not the share: v0.5.0 writes a much shorter file, so the percentage holds roughly flat while the absolute volume more than halves.
 
-Small samples — 4 to 7 runs per arm — but the distributions don't overlap. Method and numbers are in the [0.5.0 commit message](https://github.com/chl03ks/shut-up-and-code/commit/5d18125).
+The leak count is the result that matters. The one surviving term is the RFC path — a pointer a reader can follow. Gone: the ticket ID, the date, "charged 14 customers twice". The two facts that constrain the code, Stripe's 10-second redelivery and finance's 72-hour window, are still there. The constraint outlived the incident; the incident didn't.
+
+Four to six runs per arm — small, and the exact percentages aren't precise to the point. Fixtures, prompts, every raw output file and the measuring script are in [`benchmark/`](benchmark/), including [one rule that was cut for failing it](benchmark/README.md#what-this-does-not-show).
 
 ## Why a skill and not a CLAUDE.md line
 

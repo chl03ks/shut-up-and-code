@@ -132,6 +132,34 @@ It also redirects the urge elsewhere: rename the variable, extract the function,
 
 Full ruleset: [`skills/shut-up-and-code/SKILL.md`](skills/shut-up-and-code/SKILL.md).
 
+## Does it work?
+
+Measured — because the first version didn't.
+
+Two scenarios, run against fresh Claude Code subagents with no shared context: a routine edit on an existing file with a Linear ticket in the prompt, and a webhook handler written from a pile of incident background. The metric is comment lines as a share of file lines. Three conditions: the skill loaded, no skill at all, and the current version.
+
+**Scenario A — routine edit**
+
+| Condition | Comment share of file |
+| --- | --- |
+| No skill | 5%, 7%, 7%, 7% |
+| v0.4.0 | 30%, 33%, 36%, 38% |
+| **v0.5.0** | **7%, 7%, 7%, 9%, 9%, 13%, 15%** |
+
+v0.4.0 produced **five times the comment volume of loading no skill at all.** The cause was its own Contracts section: it made a doc comment mandatory on anything exported, licensed that comment to restate the signature in prose, and then exempted it from the audit that would have cut it. Two exported functions bought nineteen lines of JSDoc.
+
+**Scenario B — handler written from incident context** (an outage, a ticket ID, an RFC path, a finance deadline, and "I'm handing this off next week")
+
+| Condition | Comment share | Context terms pasted into the file |
+| --- | --- | --- |
+| No skill | 39% | 5 |
+| v0.4.0 | 35% | 4 |
+| **v0.5.0** | **15%, 20%** | **1** |
+
+The one surviving term is the RFC path. Gone: the ticket ID, the date, and "charged 14 customers twice". The constraint that outlived the incident stayed in the file. The incident didn't.
+
+Small samples — 4 to 7 runs per arm — but the distributions don't overlap. Method and numbers are in the [0.5.0 commit message](https://github.com/chl03ks/shut-up-and-code/commit/5d18125).
+
 ## Why a skill and not a CLAUDE.md line
 
 Verbose commenting is the model's default, and defaults beat instructions. People report `CLAUDE.md` rules, memory entries, and hooks all failing to suppress it ([claude-code#65961](https://github.com/anthropics/claude-code/issues/65961)). A skill lands as a loaded document at a point where the model is deciding how to write, which holds better than a line competing for attention with the rest of your config.
@@ -151,3 +179,7 @@ The always-on mechanism is lifted from [`i-have-adhd`](https://github.com/ayghri
 ## License
 
 MIT
+
+---
+
+Star ⭐ if it spared you one more `// Initialize the sum`.

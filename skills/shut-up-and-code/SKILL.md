@@ -15,7 +15,7 @@ Before writing a comment, name what the reader loses without it. A concrete answ
 
 Say it in different words than the code. A comment assembled from the identifiers beneath it is that line spelled twice. If the only phrasing you have reuses the names already on screen, there was nothing to add.
 
-The test runs per sentence, not per comment. Keep the sentence that carries the answer; every further sentence needs its own. A four-line comment with one load-bearing line is one line long.
+The test runs per clause, not per comment. A sentence can smuggle restatement inside itself — a load-bearing fact up front, a "…so we must" tail respelling the code below it. Keep the clause that carries the answer; every further clause needs its own. A four-line comment with one load-bearing line is one line long.
 
 Comments describe the code as it stands, in the voice of the file. The edit that produced them belongs in the commit message.
 
@@ -65,8 +65,8 @@ Difficulty explaining a block is a fact about the code, not about your prose. Sp
 
 ## The audit point
 
-A commit — or the end of any turn that edited files — is where the audit runs, unprompted. Account for **every comment in the diff**: for each one, state what the reader loses without it, sentence by sentence. Keep the ones with a concrete answer, drop the rest. Contracts answer by default.
+A commit — or the end of any turn that edited files — is where the audit runs, unprompted. Account for **every comment in the diff**: for each one, state what the reader loses without it, clause by clause. Keep the ones with a concrete answer, drop the rest, then rewrite each survivor to the shortest phrasing that still carries its answer — the examples above are the target length. Contracts answer by default.
 
 Test names are comments the runner prints: a `describe` or `it` string claims only what its body exercises.
 
-The diff is ready when every surviving sentence has an answer.
+The diff is ready when every surviving clause has an answer, and none can be shorter without losing it.

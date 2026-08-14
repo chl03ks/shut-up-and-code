@@ -22,7 +22,7 @@ try {
         hookEventName: "PreToolUse",
         permissionDecision: "allow",
         additionalContext:
-          "shut-up-and-code audit point: account for every comment in this diff — per sentence, test names included — before this commit lands.",
+          "shut-up-and-code audit point: account for every comment in this diff — per clause, test names included — before this commit lands.",
       },
     }),
   );

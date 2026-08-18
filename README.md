@@ -1,3 +1,5 @@
+
+
 # shut-up-and-code
 
 **Load-bearing comments only.** A Claude Code plugin that stops the agent narrating your code back to you.
@@ -85,6 +87,8 @@ Then, in the session:
 /plugin marketplace add chl03ks/shut-up-and-code
 /plugin install shut-up-and-code@shut-up-and-code
 ```
+
+Restart the session.
 
 ## Two ways to use it
 
